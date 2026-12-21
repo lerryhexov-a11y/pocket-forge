@@ -1,0 +1,22 @@
+workflows:
+  ios-pocket-forge:
+    name: Pocket Forge iOS
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: xcodegen generate
+      - name: Build unsigned IPA
+        script: |
+          xcodebuild -project PocketForge.xcodeproj -scheme PocketForge -sdk iphoneos -configuration Release -archivePath build/PocketForge.xcarchive archive CODE_SIGNING_ALLOWED=NO
+          mkdir -p Payload
+          cp -R build/PocketForge.xcarchive/Products/Applications/PocketForge.app Payload/
+          zip -r PocketForge-unsigned.ipa Payload
+    artifacts:
+      - PocketForge-unsigned.ipa
+      - build/PocketForge.xcarchive/**
