@@ -1,0 +1,14 @@
+name: PocketForge
+options:
+  bundleIdPrefix: com.lerryhexov
+  deploymentTarget:
+    iOS: 16.0
+targets:
+  PocketForge:
+    type: application
+    platform: iOS
+    sources: [work/PocketForge]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.lerryhexov.pocketforge
+      SWIFT_VERSION: 5.0
+      TARGETED_DEVICE_FAMILY: 1

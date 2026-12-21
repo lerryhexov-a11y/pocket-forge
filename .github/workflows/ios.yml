@@ -8,7 +8,7 @@ jobs:
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
-      - name: Select Xcode
+      - name: Install XcodeGen`n        run: brew install xcodegen`n      - name: Generate project`n        run: xcodegen generate`n      - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_16.2.app
       - name: Build archive
         run: xcodebuild -project PocketForge.xcodeproj -scheme PocketForge -sdk iphoneos -configuration Release -archivePath build/PocketForge.xcarchive archive CODE_SIGNING_ALLOWED=NO
